@@ -8,7 +8,7 @@
 CONTROLLER_GEN_VERSION := 0.20.0
 
 # renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver
-GOLANGCI_LINT_VERSION := 2.7.2
+GOLANGCI_LINT_VERSION := 2.9.0
 
 # renovate: datasource=go depName=github.com/vladopajic/go-test-coverage/v2 versioning=semver
 GO_TEST_COVERAGE_VERSION := 2.18.3
@@ -20,7 +20,7 @@ HELM_DOCS_VERSION = 1.14.2
 KIND_VERSION ?= 0.31.0
 
 # renovate: datasource=github-releases depName=kubernetes-sigs/kubebuilder versioning=semver
-KUBEBUILDER_VERSION = 4.10.1
+KUBEBUILDER_VERSION = 4.11.1
 
 # renovate: datasource=go depName=github.com/goph/licensei versioning=semver
 LICENSEI_VERSION = 0.9.0
