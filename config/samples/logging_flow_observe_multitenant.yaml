@@ -1,0 +1,33 @@
+# This example assumes a multi-tenant setup where the tenant has control
+# over their own Flow and Output resources within their namespace.
+# The Logging resource is likely managed centrally (e.g., in a control namespace),
+# but is configured to watch tenant namespaces.
+
+apiVersion: logging.banzaicloud.io/v1beta1
+kind: Output
+metadata:
+  name: observe-output
+  namespace: tenant-a # dedicated tenant namespace
+spec:
+  http:
+    endpoint: "https://<OBSERVE_COLLECTOR_URL>/v1/http"
+    headers:
+      Authorization: "Bearer <YOUR_TENANT_OBSERVE_INGEST_TOKEN>"
+    format:
+      type: json
+    buffer:
+      type: memory # implementation choice: memory buffer closely coupled to the pod
+      timekey: 1s
+      timekey_wait: 0s
+      flush_interval: 1s
+---
+apiVersion: logging.banzaicloud.io/v1beta1
+kind: Flow
+metadata:
+  name: tenant-logs-to-observe
+  namespace: tenant-a
+spec:
+  localOutputRefs:
+    - observe-output
+  match:
+    - select: {} # Select all logs *within this namespace* (tenant-a)

@@ -1,0 +1,29 @@
+apiVersion: logging.banzaicloud.io/v1beta1
+kind: ClusterOutput
+metadata:
+  name: observe-output
+  namespace: logging
+spec:
+  http:
+    endpoint: "https://<OBSERVE_COLLECTOR_URL>/v1/http"
+    headers:
+      Authorization: "Bearer <YOUR_OBSERVE_INGEST_TOKEN>"
+      # Content-Type header is set automatically by the plugin, usually to application/json or application/msgpack
+    format:
+      type: json
+    buffer:
+      type: file
+      path: /buffers/observe
+      flush_interval: 5s
+      chunk_limit_size: 2MB
+---
+apiVersion: logging.banzaicloud.io/v1beta1
+kind: ClusterFlow
+metadata:
+  name: all-logs-to-observe
+  namespace: logging
+spec:
+  globalOutputRefs:
+    - observe-output
+  match:
+    - select: {} # Select all logs from all namespaces
